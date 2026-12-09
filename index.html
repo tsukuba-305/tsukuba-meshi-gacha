@@ -16,6 +16,7 @@
             line-height: 1.7;
         }
         .container {
+            position: relative;
             max-width: 720px;
             margin: 0 auto;
             background: #ffffff;
@@ -23,10 +24,33 @@
             border-radius: 16px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
         }
+        .lang-switch {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            font-size: 0.85rem;
+        }
+        .lang-switch button {
+            border: none;
+            background: #fff;
+            color: #666;
+            padding: 6px 14px;
+            cursor: pointer;
+            font: inherit;
+        }
+        .lang-switch button.active {
+            background: #ff5722;
+            color: #fff;
+            font-weight: bold;
+        }
         h1 {
             font-size: 2.1rem;
             color: #2c3e50;
-            margin-bottom: 12px;
+            margin: 12px 0;
         }
         .lead {
             font-size: 1.05rem;
@@ -77,35 +101,112 @@
 </head>
 <body>
     <div class="container">
-        <h1>つくば飯ガチャ</h1>
-        <p class="lead">
+        <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="ja" class="active">日本語</button>
+            <button type="button" data-lang="en">English</button>
+        </div>
+
+        <h1 data-i18n="title">つくば飯ガチャ</h1>
+        <p class="lead" data-i18n="lead">
             筑波大学周辺やつくば市内の飲食店の中から、今日のご飯をランダムで決定するWebアプリです。<br>
             「毎日同じお店ばかり行ってしまう」「ランチやディナーのお店選びが面倒」というときのマンネリ解消に役立ちます。
         </p>
 
-        <a href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec" class="btn" target="_blank" rel="noopener">アプリを起動する</a>
+        <a href="https://script.google.com/macros/s/AKfycbwvNXLkEU-6yQnccLWwTAUzJG3t6sWIF3jlzCGEiZ4zpuVFsHVV21M-5HzVgsY8-rSBVw/exec" class="btn" target="_blank" rel="noopener" data-i18n="launch">アプリを起動する</a>
 
         <div class="section">
-            <h2>つくば飯ガチャの特徴</h2>
+            <h2 data-i18n="features_h">つくば飯ガチャの特徴</h2>
             <ul>
-                <li><strong>ワンタップでお店をランダム提案：</strong>面倒な検索や比較なしで、今すぐ行くべき飲食店がパッと決まります。</li>
-                <li><strong>つくばエリアの飲食網羅：</strong>天久保・春日・桜・吾妻・つくば駅周辺など、筑波大生や地域住民が通いやすいエリアのお店を中心に対象としています。</li>
-                <li><strong>インストール不要：</strong>ブラウザから「アプリを起動する」を押すだけですぐに利用できます。</li>
+                <li data-i18n="f1"><strong>ワンタップでお店をランダム提案：</strong>面倒な検索や比較なしで、今すぐ行くべき飲食店がパッと決まります。</li>
+                <li data-i18n="f2"><strong>つくばエリアの飲食網羅：</strong>天久保・春日・桜・吾妻・つくば駅周辺など、筑波大生や地域住民が通いやすいエリアのお店を中心に対象としています。</li>
+                <li data-i18n="f3"><strong>インストール不要：</strong>ブラウザから「アプリを起動する」を押すだけですぐに利用できます。</li>
             </ul>
         </div>
 
         <div class="section">
-            <h2>こんなときにおすすめ</h2>
+            <h2 data-i18n="when_h">こんなときにおすすめ</h2>
             <ul>
-                <li>授業の合間やサークル後のランチ・夕食の場所をサクッと決めたいとき</li>
-                <li>友達や研究室のメンバーと「どこ行く？」で意見がまとまらないとき</li>
-                <li>普段自分では選ばない新しいつくばのグルメ・飲食店を開拓したいとき</li>
+                <li data-i18n="w1">授業の合間やサークル後のランチ・夕食の場所をサクッと決めたいとき</li>
+                <li data-i18n="w2">友達や研究室のメンバーと「どこ行く？」で意見がまとまらないとき</li>
+                <li data-i18n="w3">普段自分では選ばない新しいつくばのグルメ・飲食店を開拓したいとき</li>
             </ul>
         </div>
 
         <footer>
-            &copy; つくば飯ガチャ
+            &copy; <span data-i18n="title">つくば飯ガチャ</span>
         </footer>
     </div>
+
+    <script>
+    (function () {
+        var T = {
+            ja: {
+                docTitle: "つくば飯ガチャ - つくばの飲食店をランダム決定",
+                desc: "筑波大生やつくば市民必見！今日のランチやディナーに迷ったら「つくば飯ガチャ」でお店をランダムに決めよう。天久保・春日・桜・つくば駅周辺などの飲食店からおすすめを提案します。",
+                title: "つくば飯ガチャ",
+                lead: "筑波大学周辺やつくば市内の飲食店の中から、今日のご飯をランダムで決定するWebアプリです。<br>「毎日同じお店ばかり行ってしまう」「ランチやディナーのお店選びが面倒」というときのマンネリ解消に役立ちます。",
+                launch: "アプリを起動する",
+                features_h: "つくば飯ガチャの特徴",
+                f1: "<strong>ワンタップでお店をランダム提案：</strong>面倒な検索や比較なしで、今すぐ行くべき飲食店がパッと決まります。",
+                f2: "<strong>つくばエリアの飲食網羅：</strong>天久保・春日・桜・吾妻・つくば駅周辺など、筑波大生や地域住民が通いやすいエリアのお店を中心に対象としています。",
+                f3: "<strong>インストール不要：</strong>ブラウザから「アプリを起動する」を押すだけですぐに利用できます。",
+                when_h: "こんなときにおすすめ",
+                w1: "授業の合間やサークル後のランチ・夕食の場所をサクッと決めたいとき",
+                w2: "友達や研究室のメンバーと「どこ行く？」で意見がまとまらないとき",
+                w3: "普段自分では選ばない新しいつくばのグルメ・飲食店を開拓したいとき"
+            },
+            en: {
+                docTitle: "Tsukuba Meshi Gacha - Random Restaurant Picker for Tsukuba",
+                desc: "Can't decide where to eat in Tsukuba? Let Tsukuba Meshi Gacha pick a random restaurant for lunch or dinner, covering areas like Amakubo, Kasuga, Sakura and Tsukuba Station.",
+                title: "Tsukuba Meshi Gacha",
+                lead: "A web app that randomly picks today's meal from restaurants around the University of Tsukuba and across Tsukuba City.<br>Great for breaking out of the rut when you keep going to the same places or find choosing a restaurant a hassle.",
+                launch: "Launch the app",
+                features_h: "Features",
+                f1: "<strong>One-tap random suggestions:</strong> No searching or comparing. Your next meal spot is decided instantly.",
+                f2: "<strong>Wide coverage of Tsukuba:</strong> Focused on areas that are easy for students and residents to reach, such as Amakubo, Kasuga, Sakura, Azuma and Tsukuba Station.",
+                f3: "<strong>No installation needed:</strong> Just press \"Launch the app\" in your browser and start right away.",
+                when_h: "Perfect for when…",
+                w1: "You want to quickly decide on lunch or dinner between classes or after club activities",
+                w2: "You and your friends or lab mates can't agree on \"Where should we go?\"",
+                w3: "You want to discover new restaurants in Tsukuba that you wouldn't normally choose"
+            }
+        };
+
+        var metaDesc = document.querySelector('meta[name="description"]');
+
+        function apply(lang) {
+            var t = T[lang] || T.ja;
+            document.documentElement.lang = lang;
+            document.title = t.docTitle;
+            if (metaDesc) metaDesc.setAttribute("content", t.desc);
+            document.querySelectorAll("[data-i18n]").forEach(function (el) {
+                var key = el.getAttribute("data-i18n");
+                if (t[key] !== undefined) el.innerHTML = t[key];
+            });
+            document.querySelectorAll(".lang-switch button").forEach(function (b) {
+                b.classList.toggle("active", b.dataset.lang === lang);
+            });
+        }
+
+        function initialLang() {
+            var p = new URLSearchParams(location.search).get("lang");
+            if (p === "ja" || p === "en") return p;
+            try {
+                var s = localStorage.getItem("lang");
+                if (s === "ja" || s === "en") return s;
+            } catch (e) {}
+            return (navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+        }
+
+        document.querySelectorAll(".lang-switch button").forEach(function (b) {
+            b.addEventListener("click", function () {
+                apply(b.dataset.lang);
+                try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+            });
+        });
+
+        apply(initialLang());
+    })();
+    </script>
 </body>
 </html>
